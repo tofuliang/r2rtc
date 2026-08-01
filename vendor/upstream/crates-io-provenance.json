@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "registry_source": "registry+https://github.com/rust-lang/crates.io-index",
+  "str0m_archive": {
+    "path": "vendor/upstream/str0m-0.21.0.crate",
+    "sha256": "fed3d9290b349b6da18fd640d81a950e4b256dba80e36982be61ae6ef98fb025"
+  },
+  "str0m_patch": {
+    "path": "vendor/patches/str0m-no-implicit-rtx.patch",
+    "sha256": "09c466812eec0c2aef87f31e5353bd070c25b98606c740db895879fa25b3b86c"
+  },
+  "crates": [
+    {
+      "name": "str0m",
+      "version": "0.21.0",
+      "checksum": "fed3d9290b349b6da18fd640d81a950e4b256dba80e36982be61ae6ef98fb025"
+    },
+    {
+      "name": "str0m-proto",
+      "version": "0.6.0",
+      "checksum": "c99c3d805532aebd04585ba54e97e958c382759fb8f52256e289a49233f7e05b"
+    },
+    {
+      "name": "str0m-openssl",
+      "version": "0.5.0",
+      "checksum": "dcdf445983145434702fb35a17ce81f922023ed23950542c6d8d88a4709acda7"
+    },
+    {
+      "name": "dimpl",
+      "version": "0.7.2",
+      "checksum": "ba6aa42b0c64c3e5311a2afad224b32db1ee129d21c63daaaf8ea747b846cdbc"
+    },
+    {
+      "name": "openssl",
+      "version": "0.10.81",
+      "checksum": "77823a27f0babb03091cb9ed9ef80af3b39dbc82f97e8fa530374b7dafd87a45"
+    },
+    {
+      "name": "openssl-sys",
+      "version": "0.9.117",
+      "checksum": "b47e7e6bb2c38cd930d25a23b40fa52e068c10e85f3e03a7f5ba5aaca5713695"
+    },
+    {
+      "name": "openssl-src",
+      "version": "300.6.1+3.6.3",
+      "checksum": "46eb8fb9fb3b61ce1c0f8a026c4c1a0714d3a9e138e7fbde78753ce2babc3846"
+    },
+    {
+      "name": "openssl-macros",
+      "version": "0.1.1",
+      "checksum": "a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c"
+    },
+    {
+      "name": "foreign-types",
+      "version": "0.3.2",
+      "checksum": "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1"
+    },
+    {
+      "name": "foreign-types-shared",
+      "version": "0.1.1",
+      "checksum": "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b"
+    },
+    {
+      "name": "vcpkg",
+      "version": "0.2.15",
+      "checksum": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
+    }
+  ]
+}

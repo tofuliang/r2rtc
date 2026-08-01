@@ -1,0 +1,114 @@
+[package]
+name = "r2rtc"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "CamApp-backed H.264 WebRTC stream gateway"
+license.workspace = true
+publish = false
+
+
+[dependencies]
+base64 = { version = "=0.23.0", default-features = false, features = ["std"] }
+bytes = "=1.12.1"
+http-body-util = "=0.1.4"
+hyper = { version = "=1.11.0", features = ["http1", "server"] }
+hyper-util = { version = "=0.1.20", features = ["http1", "server", "tokio"] }
+sdp-types = "=0.1.8"
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.151"
+str0m = { version = "=0.21.0", default-features = false, features = ["openssl", "vendored"] }
+thiserror = "=2.0.19"
+tokio = { version = "=1.53.1", features = ["fs", "io-util", "macros", "net", "rt", "signal", "sync", "test-util", "time"] }
+toml = { version = "=1.1.3", default-features = false, features = ["parse", "serde"] }
+tracing = "=0.1.44"
+tracing-subscriber = { version = "=0.3.23", default-features = false, features = ["fmt", "smallvec", "tracing-log"] }
+
+[lints]
+workspace = true
+
+[workspace]
+resolver = "3"
+members = ["."]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+
+[workspace.lints.rust]
+elided_lifetimes_in_paths = "warn"
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+non_ascii_idents = "deny"
+single_use_lifetimes = "warn"
+trivial_numeric_casts = "warn"
+unreachable_pub = "warn"
+unsafe_op_in_unsafe_fn = "deny"
+unused_lifetimes = "warn"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+cargo = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+allow_attributes_without_reason = "warn"
+arithmetic_side_effects = "warn"
+as_ptr_cast_mut = "deny"
+as_underscore = "deny"
+borrow_as_ptr = "warn"
+cast_possible_truncation = "warn"
+cast_possible_wrap = "warn"
+cast_precision_loss = "warn"
+cast_sign_loss = "warn"
+clone_on_ref_ptr = "warn"
+dbg_macro = "warn"
+empty_drop = "warn"
+empty_enums = "warn"
+empty_structs_with_brackets = "warn"
+exit = "warn"
+expect_used = "deny"
+exhaustive_enums = "warn"
+exhaustive_structs = "warn"
+fn_to_numeric_cast_any = "deny"
+indexing_slicing = "deny"
+mem_forget = "deny"
+missing_errors_doc = "allow"
+mod_module_files = "warn"
+module_name_repetitions = "allow"
+multiple_crate_versions = "allow"
+multiple_unsafe_ops_per_block = "deny"
+must_use_candidate = "allow"
+mutex_atomic = "warn"
+panic = "deny"
+print_stderr = "warn"
+print_stdout = "warn"
+ptr_as_ptr = "warn"
+rc_buffer = "warn"
+rc_mutex = "warn"
+todo = "deny"
+undocumented_unsafe_blocks = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+unwrap_used = "deny"
+use_debug = "warn"
+
+[patch.crates-io]
+str0m = { path = ".vendor/str0m" }
+
+[profile.dev]
+codegen-units = 256
+debug = true
+incremental = true
+opt-level = 0
+panic = "abort"
+split-debuginfo = "unpacked"
+
+[profile.release]
+codegen-units = 1
+debug = "line-tables-only"
+lto = "fat"
+opt-level = 3
+panic = "abort"
+strip = "symbols"

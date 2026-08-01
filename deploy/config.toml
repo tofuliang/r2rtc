@@ -1,0 +1,4 @@
+cam_app_socket = "/tmp/delivery_socket100"
+cam_app_station_id = 60000
+cam_app_topic = 10000
+listen = "0.0.0.0:1986"

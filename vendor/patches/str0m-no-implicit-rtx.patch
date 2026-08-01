@@ -1,0 +1,23 @@
+--- a/src/change/sdp.rs
++++ b/src/change/sdp.rs
+@@ -309,12 +309,19 @@
+         };
+ 
+         let mut ssrcs = Vec::new();
++        let has_resend = self
++            .rtc
++            .session
++            .codec_config
++            .all_for_kind(kind)
++            .any(|params| params.resend().is_some());
+ 
+         // Main SSRC, not counting RTX.
+         let main_ssrc_count = simulcast.as_ref().map(|s| s.send.len()).unwrap_or(1);
+ 
+         for _ in 0..main_ssrc_count {
+-            let rtx = kind.is_video().then(|| self.rtc.session.streams.new_ssrc());
++            let rtx = (kind.is_video() && has_resend)
++                .then(|| self.rtc.session.streams.new_ssrc());
+             ssrcs.push((self.rtc.session.streams.new_ssrc(), rtx));
+         }
+ 

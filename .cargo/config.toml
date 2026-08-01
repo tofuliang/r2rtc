@@ -1,0 +1,12 @@
+[target.armv7-unknown-linux-musleabihf]
+rustflags = ["-C", "target-cpu=cortex-a7"]
+
+[alias]
+check-all = "check --all-targets"
+clippy-all = "clippy --all-targets --all-features -- -D warnings"
+
+[net]
+retry = 2
+
+[term]
+color = "always"

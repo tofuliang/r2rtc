@@ -1,0 +1,8 @@
+v=0
+o=- 1 1 IN IP4 127.0.0.1
+s=unknown video
+t=0 0
+m=video 9 UDP/TLS/RTP/SAVPF 97 98
+a=rtpmap:97 rtx/90000
+a=fmtp:97 apt=98
+a=rtpmap:98 VP8/90000
